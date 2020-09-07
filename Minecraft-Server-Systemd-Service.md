@@ -2,6 +2,8 @@ Auto start + stop minecraft server using systemd. Uses Screen to allow admin acc
 
 Copied from https://gist.github.com/justinjahn/4fe65b552b0622662420928cc8ffc7c0
 
+
+Put this in `/etc/systemd/system/minecraft.service`
 ```
 [Unit]
 Description=Minecraft Server
@@ -29,6 +31,12 @@ ExecStop=/usr/bin/screen -p 0 -S mc-server -X eval 'stuff "stop"\015'
 
 [Install]
 WantedBy=multi-user.target
+```
+
+Start and enable with:
+```
+sudo systemctl start minecraft
+sudo systemctl enable minecraft
 ```
 
 Access admin with `screen -R mc-server`
