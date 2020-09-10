@@ -26,3 +26,7 @@ Monthly backups on 2nd day of the month at 1am. Kept for 1 year
 
 
 
+## Notes for improvement
+- Minecraft worlds can take up lots of space
+- - Uze gzip to compress folders
+- - Add folders to excluded (what should those be?)
