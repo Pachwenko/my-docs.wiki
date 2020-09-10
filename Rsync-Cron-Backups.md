@@ -10,17 +10,17 @@ A few things first:
 
 Daily backups kept for 1 week (will make 7 folders, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday)
 
-`36 01 * * * /usr/bin/rsync -aAX --delete /home/minecraft/minecraft/ /backups/daily_$(date +%A) >> /var/log/backups.log` 2>&1
+`36 01 * * * /usr/bin/rsync -aAX --delete /home/minecraft/minecraft/ /backups/d_$(date "+\%A") >> /var/log/backups.log 2>&1
 
 
 Weekly backups kept for 1 month
 
-`48 02 * * 6 /usr/bin/rsync -aAX --delete /home/minecraft/minecraft/ /backups/weekly_$((($(date +%-d)-1)/7+1)) >> /var/log/backups.log` 2>&1
+`48 02 * * 6 /usr/bin/rsync -aAX --delete /home/minecraft/minecraft/ /backups/weekly_$((($(date "+\%-d")-1)/7+1)) >> /var/log/backups.log` 2>&1
 
 
 Monthly backups on 2nd day of the month at 1am. Kept for 1 year
 
-`55 01 2 * * /usr/bin/rsync -aAX --delete /home/minecraft/minecraft/ /backups/monthly_$(date +%m) >> /var/log/backups.log` 2>&1
+`55 01 2 * * /usr/bin/rsync -aAX --delete /home/minecraft/minecraft/ /backups/monthly_$(date "+\%m") >> /var/log/backups.log` 2>&1
 
 
 
