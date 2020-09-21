@@ -10,17 +10,17 @@ A few things first:
 
 Daily backups kept for 1 week (will make 7 folders, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday)
 
-`36 01 * * * cp -r --force /home/minecraft/minecraft/ /backups/daily_$(date "+\%A") >> /backups/backups.log 2>&1`
+`36 01 * * * tar -cvf /mnt/backups/automated/daily_$(date "+\%A").tar.gz /home/minecraft/minecraft/ >> /backups/backups.log 2>&1`
 
 
 Weekly backups kept for 1 month
 
-`48 02 * * 6 cp -r --force /home/minecraft/minecraft/ /backups/weekly_$((($(date "+\%-d")-1)/7+1)) >> /backups/backups.log 2>&1`
+`48 02 * * 6 tar -cvf /mnt/backups/automated/weekly_$((($(date "+\%-d")-1)/7+1)).tar.gz /home/minecraft/minecraft/ >> /backups/backups.log 2>&1`
 
 
 Monthly backups on 2nd day of the month at 1am. Kept for 1 year
 
-`55 01 2 * * cp -r --force /home/minecraft/minecraft/ /backups/monthly_$(date "+\%m") >> /backups/backups.log 2>&1`
+`55 01 2 * * tar -cvf /mnt/backups/automated/monthly_$(date "+\%m").tar.gz /home/minecraft/minecraft/ >> /backups/backups.log 2>&1`
 
 
 
@@ -28,5 +28,4 @@ Monthly backups on 2nd day of the month at 1am. Kept for 1 year
 
 ## Notes for improvement
 - Minecraft worlds can take up lots of space
-  - Uze gzip to compress folders
   - Add folders to excluded (what should those be?)
