@@ -29,3 +29,5 @@ Monthly backups on 2nd day of the month at 1am. Kept for 1 year
 ## Notes for improvement
 - Minecraft worlds can take up lots of space
   - Add folders to excluded (what should those be?)
+- Cron kinda sucks, maybe use systemd instead?
+  - See https://github.com/Pachwenko/my-docs/wiki/Minecraft-Server-Systemd-Service
