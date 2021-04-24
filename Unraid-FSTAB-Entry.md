@@ -1,1 +1,1 @@
-`backups        /mnt/backups            9p         trans=virtio,version=9p2000.L,_netdev,rw 0 0`
+`urnaid        /mnt/unrai            9p         trans=virtio,version=9p2000.L,_netdev,rw 0 0`
